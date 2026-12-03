@@ -1,0 +1,96 @@
+/* Original paper mascots, paired near the end of the article on every screen. */
+.robot-companions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 72px;
+  width: 100%;
+  max-width: 480px;
+  height: 164px;
+  margin: 22px auto 12px;
+  padding: 16px 12px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.robot-companion {
+  --robot-up: -4px;
+  --robot-down: 2px;
+  --robot-side: 1.5px;
+  --robot-turn: .8deg;
+  display: grid;
+  place-items: center;
+  flex: 0 0 120px;
+  width: 120px;
+  height: 132px;
+  transform-origin: 50% 75%;
+}
+.robot-companion img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+/* Start once on entering the viewport, so a below-fold greeting is visible. */
+.robot-companions.is-visible .robot-editor {
+  animation: robot-editor-greeting 4.6s ease-in-out 1 both;
+}
+.robot-companions.is-visible .robot-producer {
+  animation: robot-producer-greeting 4.8s ease-in-out 1 both;
+}
+@keyframes robot-editor-greeting {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
+  22% {
+    transform: translate3d(var(--robot-side), var(--robot-up), 0)
+      rotate(calc(-1 * var(--robot-turn)));
+  }
+  52% {
+    transform: translate3d(calc(-1 * var(--robot-side)), var(--robot-down), 0)
+      rotate(var(--robot-turn));
+  }
+  78% { transform: translate3d(0, calc(var(--robot-up) * .35), 0) rotate(0); }
+}
+@keyframes robot-producer-greeting {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
+  28% {
+    transform: translate3d(calc(-1 * var(--robot-side)), calc(var(--robot-up) * .85), 0)
+      rotate(var(--robot-turn));
+  }
+  58% {
+    transform: translate3d(var(--robot-side), var(--robot-down), 0)
+      rotate(calc(-1 * var(--robot-turn)));
+  }
+  82% { transform: translate3d(0, calc(var(--robot-up) * .3), 0) rotate(0); }
+}
+
+@media (max-width: 600px) {
+  .robot-companions {
+    height: 116px;
+    gap: 48px;
+    margin: 18px auto 10px;
+    padding: 14px 8px;
+  }
+  .robot-companion {
+    --robot-up: -2px;
+    --robot-down: 1px;
+    --robot-side: 1px;
+    --robot-turn: .45deg;
+    flex-basis: 80px;
+    width: 80px;
+    height: 88px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot-companion {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+@media print {
+  .robot-companions { display: none !important; }
+}

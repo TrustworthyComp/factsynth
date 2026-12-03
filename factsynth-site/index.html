@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fake news video detectors often treat AI-generated as if it meant fake. ANCHOR and FactSynth expose the provenance-as-falsity shortcut while keeping news claims intact.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FactSynth | Exposing the Provenance-as-Falsity Shortcut">
+  <meta property="og:description" content="We regenerate true news videos with AI, keeping their claims intact, and find that detectors reject them more often. An honest AI-generated label makes it worse.">
+  <title>FactSynth | Exposing the Provenance-as-Falsity Shortcut</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="robots.css">
+  <script src="robots.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="paper-header wrap">
+    <p class="venue">AAAI 2027</p>
+    <h1>Exposing the Provenance-as-Falsity Shortcut in Fake News Video Detection via Claim-Preserving T2V Regeneration</h1>
+    <div class="authors" aria-label="Authors in publication order">
+      <span>Yifeng Luo<sup>1,2</sup></span><span>Dacheng Wen<sup>1,4</sup></span><span>Yingnan Cong<sup>5</sup></span><span>Liang Lan<sup>1,3</sup></span><span>Yupeng Li<sup>1,2,*</sup></span>
+    </div>
+    <div class="affiliations">
+      <p class="shared-units"><span><sup>1</sup>Department of Interactive Media;</span> <span><sup>2</sup>AI and Social Good Lab, AI Media Centre;</span> <span><sup>3</sup>AI Media Centre</span></p>
+      <p class="shared-university">Hong Kong Baptist University</p>
+      <p><sup>4</sup>School of Computing and Data Science, The University of Hong Kong</p>
+      <p><sup>5</sup>Business School, China University of Political Science and Law</p>
+    </div>
+    <p class="correspondence"><sup>*</sup>Correspondence: <a href="mailto:ivanypli@gmail.com">ivanypli@gmail.com</a></p>
+    <nav class="resource-links" aria-label="Research resources">
+      <button class="pill pill-placeholder" type="button" disabled aria-label="Paper link pending"><svg class="paper-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6M9 16h6"/></svg>Full Paper</button>
+      <button class="pill pill-placeholder" type="button" disabled aria-label="Code and dataset link pending"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.72 10.72 0 0 1 5.63 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>Code &amp; Dataset</button>
+    </nav>
+  </header>
+
+  <main id="main" class="content-wrap wrap">
+    <section id="tldr" class="content-section tldr" aria-labelledby="tldr-title">
+      <h2 id="tldr-title" class="section-heading">TL;DR</h2>
+      <p>Fake news video detectors often treat "AI-generated" as if it meant "fake." We regenerate true news videos with AI, keeping their claims intact, and find that detectors reject them more often. An honest AI-generated label makes it worse.</p>
+    </section>
+
+    <section id="overview" class="content-section" aria-labelledby="overview-title">
+      <h2 id="overview-title" class="section-heading">Overview</h2>
+      <p>Generative AI shows up in misinformation, but also in legitimate journalism: newsrooms use it to reconstruct events, animate explanations, or present news with AI anchors.</p>
+      <figure class="context-figure">
+        <img src="assets/figures/fig1.png" width="2400" height="873" alt="Legitimate uses of AI-generated visuals in factual news." fetchpriority="high">
+        <figcaption>Legitimate uses of AI-generated visuals in factual news.</figcaption>
+      </figure>
+      <p>Yet fake news video benchmarks include AI-generated videos only as fake examples. Detectors can therefore score well by spotting AI rather than checking facts. We call this the <strong>provenance-as-falsity shortcut</strong>.</p>
+    </section>
+
+    <section id="method" class="content-section" aria-labelledby="method-title">
+      <h2 id="method-title" class="section-heading">Method</h2>
+      <p>Simply prompting a text-to-video model often fails: complex news events collapse into generic footage that no longer supports the claim. <strong>ANCHOR</strong> splits the job among three LLM agents:</p>
+      <div class="method-layout">
+        <div class="method-copy">
+          <ul class="agent-list">
+            <li><strong>Editor</strong> lists the facts that must stay true.</li>
+            <li><strong>Producer</strong> plans shots that cover every fact, choosing animation, an AI anchor, or realistic reconstruction shot by shot.</li>
+            <li><strong>Auditor</strong> checks the video against those facts and sends failed shots back for repair.</li>
+          </ul>
+        </div>
+        <figure class="method-figure">
+          <img src="assets/figures/overview.png" width="1713" height="2590" alt="ANCHOR framework: an Editor anchors the facts, a Producer plans synthetic shots, and an independent Auditor requests repairs or accepts the video." loading="lazy">
+          <figcaption>Overview of the ANCHOR framework.</figcaption>
+        </figure>
+      </div>
+      <p>With ANCHOR we build <strong>FactSynth</strong>: 1,068 claim-matched video triplets drawn from FakeSV and WildFakeBench. Each triplet holds an authentic news video, its AI-generated version, and the same version with a visible "AI-GENERATED" watermark. The claim, text, and truth label stay the same; only the visuals and their provenance change.</p>
+      <figure class="case-figure">
+        <img src="assets/figures/casestudy.png" width="2792" height="1090" alt="A real news video about a jewelry theft in Shantou above its claim-preserving FactSynth regeneration." loading="lazy">
+        <figcaption>A real news video (top) and its FactSynth regeneration (bottom).</figcaption>
+      </figure>
+    </section>
+
+    <section id="findings" class="content-section" aria-labelledby="findings-title">
+      <h2 id="findings-title" class="section-heading">Key Findings</h2>
+      <p>We test 11 detectors: six supervised models and five multimodal LLMs. Each sees three versions of the same test set, differing only in how the true videos were made: authentic, AI-generated, or AI-generated with a visible label.</p>
+      <ul class="findings-list">
+        <li><strong>The shortcut is real.</strong> In almost every detector–benchmark setting, swapping in the AI version made detectors flag more true news as fake. Some rejected most of the true claims they had accepted before.</li>
+        <li><strong>LLMs are hit hardest.</strong> They appear to treat synthetic style itself as a sign of falsity. Most supervised detectors change fewer verdicts, but mainly because they rely on the text and barely use the video.</li>
+        <li><strong>Disclosure backfires.</strong> A small "AI-GENERATED" watermark alone makes every LLM reject even more true news. Current detectors thus penalize newsrooms for being transparent about AI use.</li>
+      </ul>
+    </section>
+
+    <div class="robot-companions" aria-hidden="true" inert>
+      <div class="robot-companion robot-editor">
+        <img src="assets/mascots/editor.png" width="512" height="509" alt="" draggable="false">
+      </div>
+      <div class="robot-companion robot-producer">
+        <img src="assets/mascots/producer.png" width="464" height="512" alt="" draggable="false">
+      </div>
+    </div>
+
+    <section id="citation" class="content-section reference-section" aria-labelledby="citation-title">
+      <h2 id="citation-title" class="section-heading">BibTeX</h2>
+      <pre class="citation-block"><code><span class="bib-type">@inproceedings</span>{<span class="bib-key">luo2027factsynth</span>,
+  <span class="bib-field">title</span>     = <span class="bib-value">{Exposing the Provenance-as-Falsity Shortcut in Fake News Video Detection via Claim-Preserving T2V Regeneration}</span>,
+  <span class="bib-field">author</span>    = <span class="bib-value">{Luo, Yifeng and Wen, Dacheng and Cong, Yingnan and Lan, Liang and Li, Yupeng}</span>,
+  <span class="bib-field">booktitle</span> = <span class="bib-value">{Proceedings of the AAAI Conference on Artificial Intelligence}</span>,
+  <span class="bib-field">year</span>      = <span class="bib-value">{2027}</span>
+}</code></pre>
+    </section>
+  </main>
+
+</body>
+</html>
