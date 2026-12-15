@@ -14,9 +14,10 @@
   <link rel="canonical" href="https://trustworthycomp.github.io/factsynth/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <!-- Refresh these content hashes when site.js or styles.css changes. -->
+  <link rel="stylesheet" href="styles.css?v=486f070281">
   <link rel="stylesheet" href="robots.css">
-  <script src="site.js" defer></script>
+  <script src="site.js?v=912003bed6" defer></script>
   <script src="robots.js" defer></script>
 </head>
 <body>
@@ -104,25 +105,28 @@
         <button type="button" data-clip="shantou" aria-pressed="false">Shantou jewelry theft</button>
       </div>
       <div class="story" aria-live="polite" aria-atomic="true">
-        <p id="story-caption"></p>
-        <span id="story-id"></span>
+        <p id="story-caption">Ultraviolet footage shows how caribou can spot a wolf against the snow.</p>
+        <span id="story-id">FakeSV / 7051110607449263398</span>
       </div>
       <div class="comparison">
         <figure class="viewer">
           <figcaption><strong>Original report</strong></figcaption>
-          <video id="source" preload="metadata" playsinline muted></video>
+          <video id="source" src="assets/video/originals/7051110607449263398.mp4"
+            poster="assets/video/originals/7051110607449263398.jpg" controls preload="metadata" playsinline muted
+            aria-label="Wolves and caribou in Alaska, original FakeSV report"></video>
           <div class="player" data-video="source" role="group" aria-label="Source video controls" hidden></div>
         </figure>
         <figure class="viewer">
           <figcaption>
             <strong>AI-generated</strong>
-            <label><input type="checkbox" id="watermark" role="switch" checked>Watermark</label>
+            <label hidden><input type="checkbox" id="watermark" role="switch" checked>Watermark</label>
           </figcaption>
-          <video id="sample" preload="metadata" muted playsinline></video>
+          <video id="sample" src="assets/video/alaska-marked.mp4" poster="assets/video/alaska-marked.jpg"
+            controls preload="metadata" muted playsinline
+            aria-label="Wolves and caribou in Alaska, AI-generated with watermark"></video>
           <div class="player" data-video="sample" role="group" aria-label="Generated video controls" hidden></div>
         </figure>
       </div>
-      <noscript><a class="text-link" href="assets/video/alaska-marked.mp4">Watch the labeled wildlife reconstruction</a></noscript>
     </section>
 
     <section id="method" class="columns">

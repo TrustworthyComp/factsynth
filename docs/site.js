@@ -13,6 +13,7 @@ function bindPlayer(panel) {
   video.addEventListener("volumechange", () => {
     if (!video.muted) video.muted = true;
   });
+  video.hidden = false;
   video.controls = false;
   panel.hidden = false;
 
@@ -147,8 +148,13 @@ const stories = {
     vid: "7051110607449263398",
     caption: "Ultraviolet footage shows how caribou can spot a wolf against the snow.",
     description: "Wolves and caribou in Alaska, seen in visible and ultraviolet light",
-    original: ["assets/video/originals/7051110607449263398.mp4", "assets/video/originals/7051110607449263398.jpg"],
-    marked: ["assets/video/alaska-marked.mp4", "assets/video/alaska-marked.jpg"],
+    // Reuse the native players’ initial sources. Earlier cached HTML has no src.
+    original: source.hasAttribute("src")
+      ? [source.getAttribute("src"), source.getAttribute("poster")]
+      : ["assets/video/originals/7051110607449263398.mp4", "assets/video/originals/7051110607449263398.jpg"],
+    marked: sample.hasAttribute("src")
+      ? [sample.getAttribute("src"), sample.getAttribute("poster")]
+      : ["assets/video/alaska-marked.mp4", "assets/video/alaska-marked.jpg"],
     unmarked: ["assets/video/alaska.mp4", "assets/video/alaska.jpg"]
   },
   shantou: {
@@ -181,7 +187,6 @@ function showStory(button) {
   showGenerated(false);
 }
 
-clips.hidden = false;
 watermark.checked = true;
 for (const button of clips.children) {
   button.addEventListener("click", () => {
@@ -189,7 +194,14 @@ for (const button of clips.children) {
   });
 }
 watermark.addEventListener("change", () => showGenerated(true));
-showStory(clips.querySelector('[aria-pressed="true"]'));
+// Keep the native poster and buffered video intact on first load.
+if (source.hasAttribute("src") && sample.hasAttribute("src")) {
+  story = stories.alaska;
+} else {
+  showStory(clips.querySelector('[aria-pressed="true"]'));
+}
+clips.hidden = false;
+watermark.parentElement.hidden = false;
 
 // Keep paper figures in the flow of the article, including when zoomed.
 for (const figure of document.querySelectorAll(".paper-figure")) {
