@@ -15,7 +15,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Refresh these content hashes when site.js or styles.css changes. -->
-  <link rel="stylesheet" href="styles.css?v=486f070281">
+  <link rel="stylesheet" href="styles.css?v=ef57e83ac2">
   <link rel="stylesheet" href="robots.css">
   <script src="site.js?v=912003bed6" defer></script>
   <script src="robots.js" defer></script>
@@ -29,8 +29,8 @@
       <a class="brand" href="#top" aria-label="FactSynth home"><img width="52" height="57" src="assets/mascots/producer.png" alt=""></a>
       <a href="#overview" class="extra">Overview</a>
       <a href="#samples">Videos</a>
-      <a href="#method" class="extra">Method</a>
       <a href="#findings" class="extra">Findings</a>
+      <a href="#method" class="extra">Method</a>
       <a href="#citation" class="extra">Citation</a>
       <a href="https://github.com/TrustworthyComp/factsynth">GitHub
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg>
@@ -38,8 +38,7 @@
     </nav>
 
     <div class="intro">
-      <h1>FactSynth</h1>
-      <p class="title">Exposing the Provenance-as-Falsity Shortcut in Fake News Video Detection via <span>Claim-Preserving</span> T2V Regeneration</p>
+      <h1>Exposing the <span>Provenance-as-Falsity</span> Shortcut in Fake News Video Detection via <span>Claim-Preserving</span> <span>T2V Regeneration</span></h1>
       <div class="byline">
         <div class="authors">
           <span>Yifeng Luo<sup>1,2</sup>,</span>
@@ -59,23 +58,22 @@
         </div>
       </div>
     </div>
-    <div class="hero-bar">
-      <div class="actions">
-        <a class="action primary" href="https://arxiv.org/pdf/2612.14816">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5h8l4 4v13H4zM12 1.5V6h4M7 10h6M7 14h5"/></svg>
-          Paper on arXiv
-        </a>
-        <a class="action" href="https://github.com/TrustworthyComp/factsynth">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg>
-          Code &amp; Dataset
-        </a>
-      </div>
-      <div class="launch-tools" hidden>
-        <p id="launch-claim"><strong>Claim</strong> <q cite="https://www.spacex.com/updates?s=04">On November 18, 2023, Starship successfully lifted off at 7:02 a.m. CT from Starbase in Texas.</q></p>
-        <div class="versions" role="group" aria-label="Choose Starship footage" aria-describedby="launch-claim">
-          <button type="button" aria-pressed="true" data-launch="ai">AI-generated</button>
-          <button type="button" aria-pressed="false" data-launch="real">Real footage</button>
-        </div>
+    <div class="actions">
+      <a class="action primary" href="https://arxiv.org/pdf/2612.14816">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5h8l4 4v13H4zM12 1.5V6h4M7 10h6M7 14h5"/></svg>
+        Paper on arXiv
+      </a>
+      <a class="action" href="https://github.com/TrustworthyComp/factsynth">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg>
+        Code &amp; Dataset
+      </a>
+    </div>
+    <div class="launch-tools" hidden>
+      <p id="launch-takeaway">AI-generated video can tell <strong>a true story.</strong></p>
+      <p id="launch-claim"><q cite="https://www.spacex.com/updates?s=04">On November 18, 2023, Starship successfully lifted off at 7:02 a.m. CT from Starbase in Texas.</q></p>
+      <div class="versions" role="group" aria-label="Choose Starship footage" aria-describedby="launch-claim launch-takeaway">
+        <button type="button" aria-pressed="true" data-launch="ai">AI-generated</button>
+        <button type="button" aria-pressed="false" data-launch="real">Real footage</button>
       </div>
     </div>
     <div class="player" data-video="launch" role="group" aria-label="Launch video controls" hidden></div>
@@ -87,17 +85,17 @@
       <img class="rain-report" src="assets/figures/rain-report.png" width="1448" height="1086" loading="lazy"
         alt="A reader stamps a weather report as fake because it carries an AI-generated label, even as rain falls outside the window.">
       <div class="overview-copy">
-        <h2>AI-generated footage can tell a true story</h2>
-        <p>Journalists can use AI to reconstruct an event, explain it through animation, or have a virtual anchor present the news. Any of these formats can convey the facts accurately.</p>
-        <p>We found that leading fake news detectors often treated signs of AI generation as evidence that a story was false. We call this bias the <strong>provenance-as-falsity shortcut</strong>. Adding an <strong>AI-GENERATED</strong> label to the same footage led the multimodal models we tested to flag even more true stories as fake.</p>
-        <p>We want fact-checkers to <strong>judge every claim on the facts alone</strong>, whether or not the video was generated by AI.</p>
+        <h2>Why do true stories get flagged as fake?</h2>
+        <p>Journalists can use AI to recreate events, animate weather reports or present the news through a virtual anchor.</p>
+        <p>Some fake news detectors treat signs of AI use as evidence that a story is false. We call this the <strong>provenance-as-falsity shortcut</strong>.</p>
+        <p>Whether the video was filmed or generated by AI, <strong>judge the claim on the facts alone.</strong></p>
       </div>
     </section>
 
     <section class="demo" id="samples" aria-labelledby="samples-title">
       <div class="columns">
         <h2 id="samples-title">One claim, three videos</h2>
-        <p id="samples-intro">FactSynth pairs each original report with two versions of the same AI reconstruction. Toggle the watermark to compare the footage with and without an AI disclosure.</p>
+        <p id="samples-intro">Compare the original report with the AI version. Switch the watermark on and off to see what changes.</p>
       </div>
 
       <div class="clips" role="group" aria-label="Choose a story" hidden>
@@ -127,41 +125,39 @@
           <div class="player" data-video="sample" role="group" aria-label="Generated video controls" hidden></div>
         </figure>
       </div>
+
+      <section id="findings" aria-labelledby="findings-title">
+        <h3 id="findings-title">What we found</h3>
+        <div class="columns">
+          <p>When we replaced real footage with AI reconstructions, detectors <strong>flagged more true stories as fake.</strong></p>
+          <p>When we added just the “AI-generated” label, the language models we tested raised <strong>even more false alarms.</strong></p>
+        </div>
+      </section>
     </section>
 
     <section id="method" class="columns">
-      <div>
+      <div class="method-copy">
         <h2>How ANCHOR preserves the story</h2>
-        <p>A text-to-video model can produce a convincing scene while leaving out the action that matters. ANCHOR gives three agents different jobs to keep the facts intact.</p>
+        <p>A generated scene can look convincing yet miss the key event. ANCHOR uses three agents to keep each reconstruction faithful to the original report.</p>
         <div class="robot-companions" aria-hidden="true">
           <div class="robot-companion robot-editor"><img src="assets/mascots/editor.png" width="512" height="509" alt=""></div>
           <div class="robot-companion robot-producer"><img src="assets/mascots/producer.png" width="464" height="512" alt=""></div>
         </div>
       </div>
-      <div>
-        <dl class="roles">
-          <dt>Editor</dt>
-          <dd>Identifies the facts and the order of events. Marks uncertain details so the video won’t present them as settled.</dd>
-          <dt>Producer</dt>
-          <dd>Plans the shots needed to show each fact and chooses how to depict the event, from animation to realistic reconstruction.</dd>
-          <dt>Auditor</dt>
-          <dd>Checks the assembled video independently. If a fact is missing or contradicted, the Producer revises the affected shots.</dd>
-        </dl>
-        <details class="paper-figure">
-          <summary class="text-link">View workflow<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
-          <div class="paper-image">
-            <img src="assets/figures/overview.png" alt="The Editor’s claim anchor guides both the Producer and the independent Auditor. Failed shots return to the Producer for revision." width="1000" height="1519" loading="lazy">
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section id="findings" class="columns">
-      <h2>What does the label tell us?</h2>
-      <div>
-        <p>An AI label tells viewers how a video was made. A fact-checker still needs evidence about the event itself.</p>
-        <p>When detectors penalize that label, newsrooms risk more false alarms for being transparent. FactSynth lets researchers isolate the effect of disclosure by changing only the label and checking whether the verdict changes.</p>
-      </div>
+      <dl class="roles">
+        <dt>Editor</dt>
+        <dd>Identifies the key facts, puts events in order and flags details the report leaves uncertain.</dd>
+        <dt>Producer</dt>
+        <dd>Plans how to show each fact and chooses a format for each shot, such as animation or realistic reconstruction.</dd>
+        <dt>Auditor</dt>
+        <dd>Checks the finished video against the report and asks the Producer to revise shots that omit or contradict key facts.</dd>
+      </dl>
+      <details class="paper-figure">
+        <summary class="text-link">View workflow<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+        <div class="paper-image">
+          <img src="assets/figures/overview.png" alt="The Editor’s claim anchor guides both the Producer and the independent Auditor. Failed shots return to the Producer for revision." width="1000" height="1519" loading="lazy">
+        </div>
+      </details>
     </section>
 
     <section id="dataset" class="columns">
