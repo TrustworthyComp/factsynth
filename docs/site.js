@@ -8,7 +8,7 @@ function bindPlayer(panel) {
   const track = panel.querySelector(".track");
   const time = panel.querySelector(".time");
   const screen = panel.querySelector(".screen");
-  // Bundled clips have no audio track. Also silence user-selected files in fullscreen.
+  // Keep playback muted in fullscreen too.
   video.muted = true;
   video.addEventListener("volumechange", () => {
     if (!video.muted) video.muted = true;
@@ -134,18 +134,14 @@ launchTools.hidden = false;
 
 const source = document.getElementById("source");
 const sample = document.getElementById("sample");
-const sourcePanel = document.querySelector('[data-video="source"]');
-const loadSource = bindPlayer(sourcePanel);
+const loadSource = bindPlayer(document.querySelector('[data-video="source"]'));
 const loadSample = bindPlayer(document.querySelector('[data-video="sample"]'));
 const watermark = document.getElementById("watermark");
 const clips = document.querySelector(".clips");
 const comparison = document.querySelector(".comparison");
-const picker = document.querySelector(".local-copy");
-const fileInput = document.getElementById("choose-source");
-const fileMessage = picker.querySelector('[role="status"]');
 
 // IDs are strings. FakeSV IDs exceed JavaScript's safe integer range.
-// Original reports are local-only. The public download contains generated pairs.
+// The two featured FakeSV reports are served alongside the generated clips.
 const stories = {
   alaska: {
     vid: "7051110607449263398",
@@ -164,14 +160,7 @@ const stories = {
     unmarked: ["assets/video/shantou.mp4", "assets/video/shantou.jpg"]
   }
 };
-const localPreview = location.protocol === "file:" ||
-  ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 let story;
-
-function toggleSource(available) {
-  source.hidden = sourcePanel.hidden = !available;
-  picker.hidden = available;
-}
 
 function showGenerated(keepPosition) {
   const marked = watermark.checked;
@@ -187,37 +176,11 @@ function showStory(button) {
   comparison.classList.toggle("portrait", button.dataset.clip === "shantou");
   document.getElementById("story-caption").textContent = story.caption;
   document.getElementById("story-id").textContent = "FakeSV / " + story.vid;
-  document.getElementById("source-file").textContent = story.vid + ".mp4";
-  fileMessage.textContent = "";
-  source.pause();
   source.setAttribute("aria-label", story.description + ", original FakeSV report");
-  if (story.localURL || localPreview) {
-    toggleSource(true);
-    if (story.localURL) loadSource(story.localURL);
-    else loadSource(...story.original);
-  } else {
-    toggleSource(false);
-  }
+  loadSource(...story.original);
   showGenerated(false);
 }
 
-// If the local originals are absent, users can choose an authorized file by ID.
-// Blob URLs stay inside this tab and never send the video to a server.
-source.addEventListener("error", () => toggleSource(false));
-picker.querySelector("button").addEventListener("click", () => fileInput.click());
-fileInput.addEventListener("change", () => {
-  const file = fileInput.files[0];
-  if (!file) return;
-  fileInput.value = "";
-  if (file.name !== story.vid + ".mp4") {
-    fileMessage.textContent = "Choose the file with the matching video ID.";
-    return;
-  }
-  if (story.localURL) URL.revokeObjectURL(story.localURL);
-  story.localURL = URL.createObjectURL(file);
-  toggleSource(true);
-  loadSource(story.localURL);
-});
 clips.hidden = false;
 watermark.checked = true;
 for (const button of clips.children) {

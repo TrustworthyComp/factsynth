@@ -1,2 +1,6 @@
-# Local FakeSV source media for authorized comparisons only.
-/originals/
+# Include only the two FakeSV reports and posters featured on the project page.
+/originals/*
+!/originals/7051110607449263398.mp4
+!/originals/7051110607449263398.jpg
+!/originals/7030728031652138273.mp4
+!/originals/7030728031652138273.jpg
